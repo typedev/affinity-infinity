@@ -198,6 +198,9 @@ cmd_run() {
     fi
 
     d3d12_outdated && install_d3d12
+    # A WineFix d2d1.dll from before apl_install stopped unpacking it (see
+    # lib/apl.sh) shadows our Wine's own, un-freezing the one at high zoom.
+    [[ -f "$AFFINITY_DIR/d2d1.dll" ]] && rm -f "$AFFINITY_DIR/d2d1.dll"
     # Both wait for the Wine session to end (wineserver -w): not while Affinity
     # already runs (e.g. a document opened from the file manager).
     affinity_running || { fontsync_outdated && fontsync_install; }
